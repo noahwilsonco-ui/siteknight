@@ -1,5 +1,6 @@
 {
   "quick": [
+    "scanner-only",
     "scanner",
     "navigation",
     "mobile",
@@ -22,6 +23,7 @@
     "link-batches"
   ],
   "full": [
+    "scanner-only",
     "scanner",
     "navigation",
     "mobile",
@@ -63,13 +65,13 @@
       "steps": "Open a spelling finding, jump forwards and backwards, then inspect the full print report."
     },
     "mobile": {
-      "name": "Mobile map, inventory and tools",
+      "name": "Mobile map, inventory and scan history",
       "script": "tests/mobile.cjs",
       "timeoutSeconds": 75,
-      "steps": "Open a 38-page map at 320–750px; search and collapse branches; open details; check inventory and every workspace panel."
+      "steps": "Open a 38-page map at 320\u2013750px; search and collapse branches; open details; check inventory and scan history."
     },
     "workspace": {
-      "name": "Saved scans, email, reviews and monitoring",
+      "name": "Saved scans, legacy workspace compatibility and monitoring",
       "script": "tests/workspace.cjs",
       "timeoutSeconds": 120,
       "steps": "Save two scans; check email; share a page with another browser; post feedback; run scheduled monitoring; reload the workspace."
@@ -79,7 +81,7 @@
       "script": "tests/live.cjs",
       "timeoutSeconds": 75,
       "url": "https://www.siteknight.tools",
-      "steps": "Open deployed Site Knight; inspect scan controls and all tools at desktop and phone widths."
+      "steps": "Open deployed Site Knight; inspect scan controls and scan history at desktop and phone widths."
     },
     "permaloc": {
       "name": "Permaloc live page sample",
@@ -323,6 +325,12 @@
       "script": "tests/link-batches.cjs",
       "timeoutSeconds": 25,
       "steps": "Verify fast destinations stream ahead of slow ones, hostname DNS is shared, HTTP failures remain honest, and batch input and origin checks are enforced."
+    },
+    "scanner-only": {
+      "name": "Scanner-only public routes",
+      "script": "tests/scanner-only.cjs",
+      "timeoutSeconds": 15,
+      "steps": "Check the homepage scanner, legacy scanner alias, canonical sitemap and retired utility routes."
     }
   },
   "rendering": [
