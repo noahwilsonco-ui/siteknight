@@ -30,3 +30,12 @@ node tests/report-navigation.cjs
 ```
 
 Optional `SITEKNIGHT_PLAYWRIGHT` selects a Playwright module path and `SITEKNIGHT_CHROME` an installed browser. Workspace tests use an isolated in-memory SQLite implementation of the D1 prepared-statement contract, including the scheduled handler with a controlled fetch fixture. They exercise the UI, independent-browser sharing, revision conflicts, origin protection, page pins and persistence.
+
+## Scanner-only public experience (December 2026)
+
+The homepage and legacy /website-checker URL serve the same scanner. The public
+workspace navigation offers saved scans and change monitoring only. Existing
+shared review links and stored workspace data remain compatible; email, content
+request and review-creation tools are no longer promoted in the normal UI.
+Standalone /tools URLs return 410 and are omitted from the sitemap. Their source
+is retained for recovery. Billing and monitoring scan limits are unchanged.

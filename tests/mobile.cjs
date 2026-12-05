@@ -31,8 +31,8 @@ const {chromium}=require(process.env.SITEKNIGHT_PLAYWRIGHT||'playwright');
   await page.locator('.tree-search').fill('');await page.getByRole('button',{name:'Expand all',exact:true}).click();
   await page.screenshot({path:require('path').join(process.env.SK_CASE_DIR||__dirname,'mobile-map.png'),fullPage:false});
   await page.evaluate(()=>{selectTool('inventory')});await page.waitForTimeout(150);assert.equal(await page.locator('.inventory-table').evaluate(t=>getComputedStyle(t.querySelector('td')).display),'block');assert(await page.locator('.inventory-table td').first().getAttribute('data-label'));
-  for(const name of ['Saved scans & changes','Email checker','Feedback & approvals','Content requests']){await page.getByRole('button',{name,exact:true}).click();await page.waitForTimeout(100);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' overflows')}
-  assert.deepEqual(errors,[]);console.log('PASS mobile map at 320–750px, desktop resize, branch search/collapse/details, inventory cards, all workspace panels, no horizontal overflow.');
+  for(const name of ['Saved scans & changes']){await page.getByRole('button',{name,exact:true}).click();await page.waitForTimeout(100);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' overflows')}
+  assert.deepEqual(errors,[]);console.log('PASS mobile map at 320–750px, desktop resize, branch search/collapse/details, inventory cards, scan history panel, no horizontal overflow.');
  }catch(error){await Promise.all(browser.contexts().flatMap(c=>c.pages()).map((p,i)=>p.screenshot({path:require('path').join(process.env.SK_CASE_DIR||__dirname,'failure-'+i+'.png'),fullPage:false}).catch(()=>{})));throw error}finally{await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
 
